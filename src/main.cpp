@@ -86,12 +86,15 @@ int main() {
 	renderer.initRenderer(INITIAL_WINDOW_WIDTH, INITIAL_WINDOW_HEIGHT);
 	unsigned int cameraUBO = renderer.createCameraUBO();
 	Scene* currentScene = sceneManager.loadSceneFromFile("assets/scenes/example_scene1.json");
-
+	if (currentScene == nullptr) {
+		std::cout << "Error: Failed to load scene!" << std::endl;
+		return -1;
+	}
 	//// Initialize Editor tools
 	GUIManager guiManager(window);
-	//guiManager.SetEngine(&engineContext);
+	guiManager.SetEngine(&engineContext);
 	//guiManager.AddPanel(std::make_unique<InspectorPanel>());
-	//guiManager.AddPanel(std::make_unique<HierarchyPanel>());
+	guiManager.AddPanel(std::make_unique<HierarchyPanel>());
 	
 
 	while (!glfwWindowShouldClose(window)) {
@@ -116,8 +119,8 @@ int main() {
 
 		//cubeShader.use();
 
-		//scene.drawScene();
-		guiManager.DrawDemoWindow();
+		currentScene->drawScene();
+		//guiManager.DrawDemoWindow();
 		guiManager.DrawGUI();
 
 		glfwSwapBuffers(window);

@@ -9,10 +9,10 @@
 class AssetManager {
 public:
 	struct Material {
-		std::vector<std::unique_ptr<Shader>> materialShaders;
+		std::vector<std::shared_ptr<Shader>> materialShaders;
 		
 	};
-	std::shared_ptr<Model> getModel(std::string const path);
+	std::shared_ptr<Model> getModel(const std::string const path);
 	std::shared_ptr<Material> getMaterial();
 private:
 	std::vector<std::shared_ptr<Model>> loadedModels;
