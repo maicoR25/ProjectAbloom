@@ -12,6 +12,7 @@
 using json = nlohmann::json;
 
 const std::string modelFilePath = "assets/models/";
+const std::string materialFilePath = "assets/materials/";
 
 std::unique_ptr<Scene> loadScene(std::string const& path, AssetManager& assetManager) {
 	std::unique_ptr<Scene> scene = std::make_unique<Scene>();
@@ -29,8 +30,10 @@ std::unique_ptr<Scene> loadScene(std::string const& path, AssetManager& assetMan
 
 	MaterialProperties defaultMaterialProperties = {
 		glm::vec3(1.0f, 1.0f, 1.0f), // albedo
-		0.5f,                       // specular
-		0.5f                        // roughness
+		glm::vec3(1.0f, 1.0f, 1.0f), // ambient
+		glm::vec3(1.0f, 1.0f, 1.0f), // diffuse
+		glm::vec3(1.0f, 1.0f, 1.0f), // specular
+		32.0f                        // shininess
 	};
 
 	
@@ -39,18 +42,13 @@ std::unique_ptr<Scene> loadScene(std::string const& path, AssetManager& assetMan
 	for (size_t i = 0; i < data["objects"].size(); i++) {
 		std::string objectName = data["objects"][i]["name"].get<std::string>();
 		std::string objectModelName = data["objects"][i]["model"].get<std::string>();
+		std::string objectMaterialName = data["objects"][i]["material"].get<std::string>();
 
 		std::shared_ptr objectModel = std::make_shared<Model>(modelFilePath + objectModelName);
 		
-		std::string objectShaderpath;
-		
-		std::shared_ptr<Shader> objectShader = std::make_shared<Shader>("assets/shaders/cubeVertexShader.vert", "assets/shaders/lightingShader.frag");
-
-		std::shared_ptr<Material> objMaterial = Material::createMaterial(objectShader, &defaultMaterialProperties);
+		std::shared_ptr<Material> objMaterial = assetManager.loadMaterial(materialFilePath + objectMaterialName);
 
 		std::unique_ptr newObject = std::make_unique<SceneObject>(objectName, objectModel, objMaterial);
-		assetManager.loadMaterial(std::move(objMaterial));
-
 
 		glm::vec3 position = glm::vec3(
 			data["objects"][i]["transform"]["position"][0],

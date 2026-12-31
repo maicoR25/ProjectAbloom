@@ -7,6 +7,8 @@
 #include "../headers/model.h"
 #include "material.h"
 
+#define MATERIAL_VERSION 1
+
 class AssetManager {
 public:
 	//struct Material {
@@ -22,7 +24,7 @@ public:
 	/**
 	  * Loads a material from the specified path and stores it in the AssetManager.
 	  */
-	std::shared_ptr<Material> loadMaterial(std::shared_ptr<Material> material);
+	std::shared_ptr<Material> loadMaterial(std::string const& path);
 
 	///**
 	// * Retrieves a previously loaded model from the AssetManager.

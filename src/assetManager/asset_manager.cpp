@@ -3,8 +3,65 @@
 #include "material.h"
 
 #include <memory>
+#include <nlohmann-json/json.hpp>
 
-std::shared_ptr<Material> AssetManager::loadMaterial(std::shared_ptr<Material> material) {
+using json = nlohmann::json;
+
+const std::string assetsFilePath = "assets/";
+
+std::shared_ptr<Material> AssetManager::loadMaterial(std::string const& path) {
+	std::shared_ptr<MaterialProperties>materialProperties = std::make_shared<MaterialProperties>();
+	std::ifstream file(path);
+	json data;
+	try {
+		data = json::parse(file);
+	} catch (const std::exception&) {
+		std::cout << "Error: Failed to parse material file: " << path << std::endl;
+		return nullptr;
+	}
+
+	if (data["version"] != MATERIAL_VERSION) {
+		std::cout << "Error: Material version mismatch in file: " << path << std::endl;
+		return nullptr;
+	}
+
+	std::string vertexShaderName = data["shaders"]["vertex"].get<std::string>();
+	std::string fragmentShaderName = data["shaders"]["fragment"].get<std::string>();
+
+	std::shared_ptr<Shader> shader = std::make_shared<Shader>(
+		(assetsFilePath + vertexShaderName).c_str(),
+		(assetsFilePath + fragmentShaderName).c_str()
+	);
+
+	if (!data["textures"].empty()) {
+		
+	}
+
+	if (!data["properties"].empty()) {
+		materialProperties->color = glm::vec3(
+			data["properties"]["objectColor"][0],
+			data["properties"]["objectColor"][1],
+			data["properties"]["objectColor"][2]
+		);
+		materialProperties->ambient = glm::vec3(
+			data["properties"]["ambient"][0],
+			data["properties"]["ambient"][1],
+			data["properties"]["ambient"][2]
+		);
+		materialProperties->diffuse = glm::vec3(
+			data["properties"]["diffuse"][0],
+			data["properties"]["diffuse"][1],
+			data["properties"]["diffuse"][2]
+		);
+		materialProperties->specular = glm::vec3(
+			data["properties"]["specular"][0],
+			data["properties"]["specular"][1],
+			data["properties"]["specular"][2]
+		);
+		materialProperties->shininess = data["properties"]["shininess"].get<float>();
+	}
+
+	std::shared_ptr<Material> material = Material::createMaterial(shader, materialProperties);
 	loadedMaterials.push_back(material);
 	return material;
 }
