@@ -24,12 +24,6 @@ public:
 	 */
 	void addObject(std::unique_ptr<SceneObject> object);
 
-
-	/**
-	 * @brief Renders all objects in the scene grouped by shader.
-	 */
-	void drawScene();
-
 	/**
 	 * @brief Provides read-only access to all scene objects.
 	 *
@@ -44,6 +38,5 @@ public:
 	 */
 	SceneObject* getObjectByID(unsigned int objectID);
 private:
-	std::unordered_map<Material*, std::vector<SceneObject*>> renderBatches;
 	std::vector<std::unique_ptr<SceneObject>> sceneObjects;
 };

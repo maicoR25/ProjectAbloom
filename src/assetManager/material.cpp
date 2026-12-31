@@ -1,6 +1,6 @@
 #include "material.h"
 
-std::shared_ptr<Material> Material::createMaterial(Shader* shader, const MaterialProperties* properties) {
+std::shared_ptr<Material> Material::createMaterial(std::shared_ptr<Shader> shader, const MaterialProperties* properties) {
 	//if (!shader || !properties) {
 	//	return nullptr;
 	//}

@@ -38,6 +38,8 @@ public:
 
 	// Iterates through the GUIPanels and the lambdaPanels vectors and draws them to the screen
 	void DrawGUI() {
+		m_activeScene = m_engineContext->sceneManager->getActiveScene();
+
 		for (unsigned int i = 0; i < m_guiPanels.size(); i++) {
 			m_guiPanels[i]->draw(m_activeScene, m_editorContext);
 		}

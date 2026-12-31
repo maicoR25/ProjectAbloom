@@ -18,9 +18,9 @@ struct MaterialProperties {
 class Material {
 public:
 	
-	static std::shared_ptr<Material> createMaterial(Shader *shader, const MaterialProperties *properties);
+	static std::shared_ptr<Material> createMaterial(std::shared_ptr<Shader> shader, const MaterialProperties *properties);
 	
-	Shader* getShader() const {
+	std::shared_ptr<Shader> getShader() const {
 		return shader;
 	}
 
@@ -29,6 +29,6 @@ public:
 	}
 
 private:
-	Shader* shader = nullptr;
+	std::shared_ptr<Shader> shader = nullptr;
 	MaterialProperties properties;
 };

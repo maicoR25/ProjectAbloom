@@ -10,5 +10,6 @@ Scene* SceneManager::loadSceneFromFile(std::string const& path) {
 	std::unique_ptr<Scene> scene(loadScene(path, *assetManager));
 	Scene* sceneptr = scene.get();
 	sceneList.push_back(std::move(scene));
+	activeScene = sceneptr;
 	return sceneptr;
 } 

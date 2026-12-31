@@ -3,6 +3,8 @@
 #include <glm/gtc/type_ptr.hpp>
 #include <glad/glad.h>
 #include "headers/renderer.h"
+#include "./sceneManager/scene.h"
+
 
 
 void Renderer::initRenderer(int width, int height) {
@@ -26,6 +28,25 @@ unsigned int Renderer::createCameraUBO() {
 	glBindBufferBase(GL_UNIFORM_BUFFER, 0, cameraUBO);
 
 	return cameraUBO;
+}
+
+void Renderer::drawScene(Scene* scene) {
+	for (auto& [currentMaterial, sceneObject] : renderBatches) {
+		sceneObject.clear();
+	}
+
+	for (const auto& obj : scene->getObjects()) {
+		Material* materialPtr = obj->getMaterial().get();
+		renderBatches[materialPtr].push_back(obj.get());
+	}
+
+	for (auto& [currentMaterial, sceneObject] : renderBatches) {
+		currentMaterial->bind();
+
+		for (SceneObject* obj : sceneObject) {
+			obj->Draw();
+		}
+	}
 }
 
 void Renderer::bindCameraUBOData(unsigned int cameraUBO, CameraData cameraData) {

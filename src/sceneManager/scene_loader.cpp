@@ -44,9 +44,9 @@ std::unique_ptr<Scene> loadScene(std::string const& path, AssetManager& assetMan
 		
 		std::string objectShaderpath;
 		
-		Shader objectShader("assets/shaders/cubeVertexShader.vert", "assets/shaders/lightingShader.frag");
+		std::shared_ptr<Shader> objectShader = std::make_shared<Shader>("assets/shaders/cubeVertexShader.vert", "assets/shaders/lightingShader.frag");
 
-		std::shared_ptr<Material> objMaterial = Material::createMaterial(&objectShader, &defaultMaterialProperties);
+		std::shared_ptr<Material> objMaterial = Material::createMaterial(objectShader, &defaultMaterialProperties);
 
 		std::unique_ptr newObject = std::make_unique<SceneObject>(objectName, objectModel, objMaterial);
 		assetManager.loadMaterial(std::move(objMaterial));
