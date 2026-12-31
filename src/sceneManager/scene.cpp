@@ -6,19 +6,19 @@
 
 std::string sceneName = "scene";
 
-void Scene::addObject(std::unique_ptr<SceneObject> object, Shader* shader) {
+void Scene::addObject(std::unique_ptr<SceneObject> object) {
 	SceneObject* objPtr = object.get();
-	Shader* targetShader = shader;
+	Material* materialPtr = object->getMaterial().get();
 
-	renderBatches[targetShader].push_back(objPtr);
+	renderBatches[materialPtr].push_back(objPtr);
 	sceneObjects.push_back(std::move(object));
 }
 
 void Scene::drawScene() {
-	for (auto& [currentShader, shaderObjects] : renderBatches) {
-		currentShader->use();
+	for (auto& [currentMaterial, sceneObject] : renderBatches) {
+		currentMaterial->bind();
 
-		for (SceneObject* obj : shaderObjects) {
+		for (SceneObject* obj : sceneObject) {
 			obj->Draw();
 		}
 	}

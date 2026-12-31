@@ -94,15 +94,23 @@ int main() {
 	GUIManager guiManager(window);
 	guiManager.SetEngine(&engineContext);
 	//guiManager.AddPanel(std::make_unique<InspectorPanel>());
-	guiManager.AddPanel(std::make_unique<HierarchyPanel>());
+	//guiManager.AddPanel(std::make_unique<HierarchyPanel>());
 	
+
+	Shader cubeShader("assets/shaders/cubeVertexShader.vert", "assets/shaders/lightingShader.frag");
+	std::shared_ptr cubeModel = std::make_shared<Model>("assets/models/cube.obj");
+
+	std::shared_ptr cubeMaterial = Material::createMaterial(&cubeShader, nullptr);
+	std::unique_ptr cubeObject = std::make_unique<SceneObject>("Cube", cubeModel, cubeMaterial);
+	assetManager.loadMaterial(std::move(cubeMaterial));
+
 
 	while (!glfwWindowShouldClose(window)) {
 		glfwPollEvents();
 		processInput(window);
 
 		guiManager.CreateNewFrame();
-		renderer.clearFrame(glm::vec4(0.0f));
+		renderer.clearFrame(glm::vec4(0.0f, 0.0f, 0.5f, 1.0f));
 		
 		glfwGetWindowSize(window, &windowWidth, &windowHeight);
 		float currentFrame = glfwGetTime();
@@ -117,10 +125,11 @@ int main() {
 		CameraData cameraData(projection, view, camera.Position);
 		renderer.bindCameraUBOData(cameraUBO, cameraData);
 
-		//cubeShader.use();
+		cubeObject->getMaterial()->bind();
+		cubeObject->Draw();
 
 		currentScene->drawScene();
-		//guiManager.DrawDemoWindow();
+		guiManager.DrawDemoWindow();
 		guiManager.DrawGUI();
 
 		glfwSwapBuffers(window);

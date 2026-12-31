@@ -6,8 +6,9 @@
 
 class SceneManager {
 public:
-	EngineContext* engineContext = nullptr;
 
+	EngineContext* engineContext;
+	
 	void setEngineContext(EngineContext* context);
 
 	Scene* loadSceneFromFile(std::string const& path);

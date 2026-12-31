@@ -22,7 +22,7 @@ public:
 	 * @param object Unique pointer transferring ownership of the SceneObject.
 	 * @param shader Raw pointer to the shader used to render this object.
 	 */
-	void addObject(std::unique_ptr<SceneObject> object, Shader* shader);
+	void addObject(std::unique_ptr<SceneObject> object);
 
 
 	/**
@@ -44,6 +44,6 @@ public:
 	 */
 	SceneObject* getObjectByID(unsigned int objectID);
 private:
-	std::unordered_map<Shader*, std::vector<SceneObject*>> renderBatches;
+	std::unordered_map<Material*, std::vector<SceneObject*>> renderBatches;
 	std::vector<std::unique_ptr<SceneObject>> sceneObjects;
 };

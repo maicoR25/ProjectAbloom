@@ -5,15 +5,48 @@
 #include <string>
 
 #include "../headers/model.h"
+#include "material.h"
 
 class AssetManager {
 public:
-	struct Material {
-		std::vector<std::shared_ptr<Shader>> materialShaders;
-		
-	};
-	std::shared_ptr<Model> getModel(const std::string const path);
-	std::shared_ptr<Material> getMaterial();
+	//struct Material {
+	//	std::vector<std::shared_ptr<Shader>> materialShaders;
+	//};
+
+
+	///**
+	// * Loads a model from the specified path and stores it in the AssetManager.
+	// */
+	//std::shared_ptr<Model> loadModel(const std::string& path);
+
+	/**
+	  * Loads a material from the specified path and stores it in the AssetManager.
+	  */
+	std::shared_ptr<Material> loadMaterial(std::shared_ptr<Material> material);
+
+	///**
+	// * Retrieves a previously loaded model from the AssetManager.
+	// */
+	//std::shared_ptr<Model> getModel(const std::string& path);
+
+	///**
+	// * Retrieves a previously loaded material from the AssetManager.
+	// */
+	//std::shared_ptr<Material> getMaterial(const std::string& path);
+
+	///**
+	// * Destroys a previously loaded model from the AssetManager.
+	// */
+
+	//void destroyModel(const std::string& path);
+
+	///**
+	// * Destroys a previously loaded material from the AssetManager.
+	// */
+	//void destroyMaterial(const std::string& path);
+
 private:
+
 	std::vector<std::shared_ptr<Model>> loadedModels;
+	std::vector<std::shared_ptr<Material>> loadedMaterials;
 };
