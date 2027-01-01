@@ -3,10 +3,10 @@
 #include <memory>
 #include <vector>
 #include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
 
 #include "../headers/shader.h"
+#include "texture.h"
+#include <unordered_map>
 
 struct MaterialProperties {
 	glm::vec3 color = { 1.0f, 1.0f, 1.0f };
@@ -20,10 +20,18 @@ struct MaterialProperties {
 class Material {
 public:
 	
-	static std::shared_ptr<Material> createMaterial(std::shared_ptr<Shader> shader, std::shared_ptr<MaterialProperties> properties);
+	Material(std::shared_ptr<Shader> shader, std::shared_ptr<MaterialProperties> properties);
 	
 	std::shared_ptr<Shader> getShader() const {
 		return shader;
+	}
+
+	std::shared_ptr<MaterialProperties> getProperties() const {
+		return properties;
+	}
+
+	void addTexture(const std::string& type, std::shared_ptr<Texture> texture) {
+		textures[type] = std::move(texture);
 	}
 
 	void bind();
@@ -31,4 +39,5 @@ public:
 private:
 	std::shared_ptr<Shader> shader = nullptr;
 	std::shared_ptr<MaterialProperties> properties;
+	std::unordered_map<std::string, std::shared_ptr<Texture>> textures;
 };

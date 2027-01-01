@@ -6,7 +6,7 @@
 #include "../engine_context.h"
 
 
-#define SCENE_VERSION 1
+static constexpr int SCENE_VERSION = 1;
 
 /*
 * Loads a scene from a JSON file and returns a unique pointer to the Scene object.

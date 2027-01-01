@@ -60,6 +60,15 @@
     <ClCompile Include="src\sceneManager\scene_manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\assetManager\asset_manager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\assetManager\material.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\assetManager\texture.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="headers\shader.h">
@@ -93,9 +102,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\sceneManager\scene_object.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\gui\editor_context.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="external\includes\imgui\backends\imgui_impl_glfw.h">
@@ -134,6 +140,24 @@
     <ClInclude Include="src\sceneManager\scene_manager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\assetManager\asset_manager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\assetManager\material.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine_context.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor_context.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\gui\panels\scene_panel.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\assetManager\texture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\shaders\simpleFragmentShader.frag" />
@@ -143,5 +167,7 @@
     <None Include="assets\shaders\lightSourceShader.frag" />
     <None Include="assets\shaders\modelVertexShader.vert" />
     <None Include="assets\shaders\modelFragmentShader.frag" />
+    <None Include="assets\materials\backpackMaterial.json" />
+    <None Include="assets\materials\cubeMaterial.json" />
   </ItemGroup>
 </Project>

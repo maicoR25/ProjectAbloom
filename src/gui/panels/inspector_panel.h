@@ -27,6 +27,13 @@ public:
 			ImGui::Text("Selected Object: %s", activeObj->name.c_str());
 			ImGui::DragFloat3("Position", &activeObj->transform.position.x, 0.5f);
 			ImGui::DragFloat3("Scale", &activeObj->transform.scale.x, 0.5f);
+			ImGui::DragFloat3("Rotation", &activeObj->transform.rotation.x, 0.5f);
+			ImGui::Text("Properties:");
+			ImGui::ColorEdit3("Color", &activeObj->getMaterial()->getProperties()->color.x);
+			ImGui::DragFloat3("Ambient", &activeObj->getMaterial()->getProperties()->ambient.x, 0.1f);
+			ImGui::ColorEdit3("Diffuse", &activeObj->getMaterial()->getProperties()->diffuse.x, 0.1f);
+			ImGui::DragFloat3("Specular", &activeObj->getMaterial()->getProperties()->specular.x, 0.1f);
+			ImGui::DragFloat("Shininess", &activeObj->getMaterial()->getProperties()->shininess, 2.0f);
 		}
 		else {
 			ImGui::Text("No object selected!");

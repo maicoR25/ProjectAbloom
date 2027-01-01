@@ -6,16 +6,12 @@
 
 #include "../headers/model.h"
 #include "material.h"
+#include "texture.h"
 
-#define MATERIAL_VERSION 1
+static constexpr int MATERIAL_VERSION = 1;
 
 class AssetManager {
 public:
-	//struct Material {
-	//	std::vector<std::shared_ptr<Shader>> materialShaders;
-	//};
-
-
 	///**
 	// * Loads a model from the specified path and stores it in the AssetManager.
 	// */
@@ -25,6 +21,9 @@ public:
 	  * Loads a material from the specified path and stores it in the AssetManager.
 	  */
 	std::shared_ptr<Material> loadMaterial(std::string const& path);
+
+
+	std::shared_ptr<Texture> loadTexture(std::string const& path, std::string const& type);
 
 	///**
 	// * Retrieves a previously loaded model from the AssetManager.

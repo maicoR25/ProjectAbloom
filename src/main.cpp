@@ -117,7 +117,6 @@ int main() {
 		renderer.bindCameraUBOData(cameraUBO, cameraData);
 
 		renderer.drawScene(currentScene);
-		guiManager.DrawDemoWindow();
 		guiManager.DrawGUI();
 
 		glfwSwapBuffers(window);

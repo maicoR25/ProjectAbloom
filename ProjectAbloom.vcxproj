@@ -159,6 +159,7 @@
     <ClCompile Include="external\includes\imgui\imgui_widgets.cpp" />
     <ClCompile Include="src\assetManager\asset_manager.cpp" />
     <ClCompile Include="src\assetManager\material.cpp" />
+    <ClCompile Include="src\assetManager\texture.cpp" />
     <ClCompile Include="src\glad.c" />
     <ClCompile Include="src\gui\panels\hierarchy_panel.h" />
     <ClCompile Include="src\main.cpp" />
@@ -182,6 +183,7 @@
     <ClInclude Include="headers\stb_image.h" />
     <ClInclude Include="src\assetManager\asset_manager.h" />
     <ClInclude Include="src\assetManager\material.h" />
+    <ClInclude Include="src\assetManager\texture.h" />
     <ClInclude Include="src\engine_context.h" />
     <ClInclude Include="src\editor_context.h" />
     <ClInclude Include="src\gui\gui_manager.h" />

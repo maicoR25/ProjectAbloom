@@ -33,11 +33,18 @@ std::shared_ptr<Material> AssetManager::loadMaterial(std::string const& path) {
 		(assetsFilePath + fragmentShaderName).c_str()
 	);
 
-	if (!data["textures"].empty()) {
-		
+	std::shared_ptr<Material> material = std::make_shared<Material>(shader, materialProperties);
+
+	if (data.contains("textures") && data["textures"].is_object()) {
+		for (auto& [textureType, texturePath] : data["textures"].items()) {
+			std::shared_ptr<Texture> texture = loadTexture(assetsFilePath + texturePath.get<std::string>(), textureType );
+			if (texture) {
+				material->addTexture(textureType, texture);
+			}
+		}
 	}
 
-	if (!data["properties"].empty()) {
+	if (data.contains("properties") && data["properties"].is_object()) {
 		materialProperties->color = glm::vec3(
 			data["properties"]["objectColor"][0],
 			data["properties"]["objectColor"][1],
@@ -61,8 +68,13 @@ std::shared_ptr<Material> AssetManager::loadMaterial(std::string const& path) {
 		materialProperties->shininess = data["properties"]["shininess"].get<float>();
 	}
 
-	std::shared_ptr<Material> material = Material::createMaterial(shader, materialProperties);
 	loadedMaterials.push_back(material);
 	return material;
+}
+
+std::shared_ptr<Texture> AssetManager::loadTexture(std::string const& path, std::string const& type) {
+	std::shared_ptr<Texture> texture = std::make_shared<Texture>();
+	texture->TextureFromFile(path, type);
+	return texture;
 }
 
